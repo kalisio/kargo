@@ -18,10 +18,9 @@ security:
     certName: "mongodb-external-cert" # name of the cert-manager certificate to generate for TLS
     secretName: ""            # Where the TLS secret will be stored
     dnsNames: []            # List of DNS names to include in the TLS certificate.
-    caName: ""
     issuer:
-      name:  "mongodb-ca-issuer"   # name of the cert-manager issuer to use for generating the TLS certificate
-      kind: Issuer
+      name:  "root-ca-issuer"   # name of the cert-manager issuer to use for generating the TLS certificate
+      kind: ClusterIssuer
     # usefull to troubleshoot certificate renewal
     duration: "" # 1h, 1d a go duration
     renewBeforePercentage: "" # percentage of duration , range (0,100)
