@@ -7,10 +7,13 @@ metadata:
 spec:
   secretName: {{ .Values.security.tls.secretName | default "mongodb-tls-secret" }}
   issuerRef:
-    name: {{ .Values.security.tls.issuerName | default "mongodb-ca-issuer" }}
-    kind: Issuer
+    {{- with .Values.security.tls.issuer -}}
+      {{ . | toYaml | nindent 6 }}
+    {{- end }}
   dnsNames:
     {{- range .Values.security.tls.dnsNames }}
     - {{ . | quote }}
     {{- end }}
+  duration: {{ .Values.security.tls.duration | default "90d" }}
+  renewBeforePercentage: {{ .Values.security.tls.renewBeforePercentage | default "10" }}
 {{- end }}

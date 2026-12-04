@@ -7,19 +7,24 @@ replicaCount: 1
 
 externalAccess:
   # Will create a $replicaCount of NodePort services to expose each replica of the replicaset
-  enabled: false 
-  nodePorts: [] # example: [30017, 30018, 30019] 
+  enabled: false
+  nodePorts: [] # example: [30017, 30018, 30019]
 
 nameOverride: ""
 
 security:
   tls:
     enabled: false
-    issuerName: "mongodb-ca-issuer"   # name of the cert-manager issuer to use for generating the TLS certificate
     certName: "mongodb-external-cert" # name of the cert-manager certificate to generate for TLS
     secretName: ""            # Where the TLS secret will be stored
-    dnsNames: []            # List of DNS names to include in the TLS certificate. 
-
+    dnsNames: []            # List of DNS names to include in the TLS certificate.
+    caName: ""
+    issuer:
+      name:  "mongodb-ca-issuer"   # name of the cert-manager issuer to use for generating the TLS certificate
+      kind: Issuer
+    # usefull to troubleshoot certificate renewal
+    duration: "" # 1h, 1d a go duration
+    renewBeforePercentage: "" # percentage of duration , range (0,100)
 
 # overide mongodb version
 # ex version: appVersion: "7.0.14"
