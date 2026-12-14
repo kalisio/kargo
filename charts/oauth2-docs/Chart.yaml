@@ -1,0 +1,19 @@
+apiVersion: v2
+name: oauth2-docs
+description: Deploy static documentation protected by OAuth2 authentication
+version: 0.1.0
+type: application
+annotations:
+  category: application
+keywords:
+  - documentation
+  - oauth2
+  - kalisio
+dependencies:
+  - name: kargo
+    version: x.x.x
+    repository: file://../kargo
+maintainers:
+  - name: Kalisio
+    email: contact@kalisio.com
+    url: https://kalisio.com

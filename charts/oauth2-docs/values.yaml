@@ -1,0 +1,75 @@
+# OAuth2 Docs default values
+
+global:
+  # subdomain to be used when computing the ingress host
+  subdomain: ""
+  # certIssuer to assign to the ingress cert-manager annotation
+  certIssuer: ""
+  # secret where to share sensitive environment variables
+  secret: ""
+
+# commonAnnotations are annotations to be added to all resources
+commonAnnotations: {}
+
+# commonLabels are labels to be added to all resources
+commonLabels: {}
+
+# replicaCount is the number of replicas
+replicaCount: 1
+
+image:
+  repository: ""
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# forceRestart forces the pod to be restarted when upgrading the chart
+forceRestart: false
+
+imagePullSecrets: []
+
+# hostOverride overrides the default host prefix
+hostOverride: docs
+
+service:
+  enabled: true
+  type: ClusterIP
+  port: 4180
+  annotations: {}
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-buffer-size: "16k"
+
+# containerPort is the port OAuth2 Proxy listens on
+containerPort: 4180
+
+# livenessEndpoint specifies the OAuth2 Proxy health endpoint
+livenessEndpoint: /ping
+
+# OAuth2 Proxy configuration
+env:
+  oauth2ProxyOidcIssuerUrl: ""
+  oauth2ProxyClientId: ""
+  oauth2ProxyRedirectUrl: ""
+  oauth2ProxyAllowedRoles: ""
+  oauth2ProxyClientSecret:
+    secret: ""
+    key: ""
+  oauth2ProxyCookieSecret:
+    secret: ""
+    key: ""
+
+# resources are resource requests and limits to be applied
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+
+# default security context, run as non root uid 1000
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
