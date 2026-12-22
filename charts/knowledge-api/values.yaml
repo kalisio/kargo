@@ -37,11 +37,7 @@ service:
   port: 8080
   annotations: {}
 
-# The api is the only part of the knowledge service meant to be reachable
-# from outside: qdrant and the ingestion job stay inside the namespace.
-# Disabled by default all the same -- a deployment either opens its own
-# ingress, or registers the service as an apisix upstream the way the other
-# Kalisio services do.
+
 ingress:
   enabled: false
   className: nginx
@@ -62,12 +58,6 @@ env:
   llmApiKey:
     secret: ""
     key: ""
-  # jwt auth: appSecret is required unless knowledgeAuthEnabled is "false"
-  appSecret:
-    secret: ""
-    key: ""
-  jwtAudience: "kalisio"
-  jwtIssuer: "kalisio"
   # host must be 0.0.0.0 for the service to reach the container
   host: "0.0.0.0"
   port: "8187"
