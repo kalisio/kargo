@@ -95,7 +95,7 @@ We can provide datasets from different sources such as public catalogs and those
 
 2. Create the **Environment** file by making a copy of the `.env.sample` file into your configuration. Rename it as `.env`
 
-3. Edit the `.env` file and configure the services you want to deploy. See the section [Environment](../reference/environment) to have the complete reference of the services settings.
+3. Edit the `.env` file and configure the services you want to deploy. See the [v0.18.0 reference](https://github.com/kalisio/kargo/blob/v0.18.0/docs/reference/environment.md) for the available settings.
 
 4. Define node constraints. For each node, define a variable `<NODE_NAME>_LABELS` listing the labels to be assigned to the node
 

@@ -1,56 +1,109 @@
-# helm chart for chirpstack
+# chirpstack
 
-This is a helm package for [chirpstack](https://www.chirpstack.io/), an open-source network server for LoraWAN Networks.
-The chart include:
-  * all components of the [chirpstack](https://www.chirpstack.io/) project: the gateway bridge, the network server, an **optionnally** the rest API
-  * [mosquitto](https://mosquitto.org/), a MQTT broker used by Chirpstack
-  * the micro service to transform UpLink events to geojson, aka chirstack mongodb integration (cf [doc](https://github.com/kalisio/chirpstack-mongodb-integration))
-  * has no dependency
-  * provide a default configuration in the config folder, for two regions eu868 and in865.
+Deploys [ChirpStack](https://www.chirpstack.io/), an open-source network server for LoRaWAN networks. The chart deploys:
 
-As there is no dependencies it means that you need to install them or re-use existing ones.
-The dependencies can be found as helm charts:
+- the ChirpStack network server, configured for the `eu868` and `in865` regions,
+- the ChirpStack gateway bridge, configured for the `eu868` region,
+- the ChirpStack REST API, optionally,
+- [Mosquitto](https://mosquitto.org/), the MQTT broker used by ChirpStack.
 
-| Dependency | Usage                                        | Possible chart     | Optional |
-|------------|----------------------------------------------|--------------------|----------|
-| PostGreSQL | Use by Chirpstack and keycloak               | bitnami/postgresql | NO      |
-| Redis      | Used by Chirpstack                           | bitnami/redis      | No      |
-| MongoDB    | Used by the Chirpstack mongoDB integration   | bitnami/mongodb    | No      |
-| Keycloak   | Used by Chirpstack to provide authentication | bitnami/keycloak   | Yes     |
+The chart was written to display LoRaWAN data in [Kano](../kano/README.md). The [chirpstack-integration](../chirpstack-integration/README.md) chart writes the uplink events to MongoDB.
 
+## Prerequisites
 
-## TL;TR
+- A PostgreSQL database.
+- A Redis server.
+- A Secret named after `global.secret`, or after the release by default, with the key `chirpstack` holding the PostgreSQL password.
+- A Keycloak server, when `keycloak.enabled` is `true`.
+- An ingress controller matching `chirpstack.ingress.className`, when the ingress is enabled.
+- [cert-manager](https://cert-manager.io/), when `global.certIssuer` is set.
 
-```console
-helm install my-release oci://harbor.portal.kalisio.com/kalisio/helm/chirpstack
+## Installation
+
+```bash
+helm install my-release oci://harbor.portal.kalisio.com/kalisio/helm/chirpstack -f values.yaml
 ```
 
-Configuration is required to connect the different components together. There is also optionnal configuration to toggle some feature like
-fecthing the lorawan devices or enable the REST API.
+The names of the resources are fixed: install the chart only once per namespace.
 
-Check the default values with this command:
-```console
-helm show values oci://harbor.portal.kalisio.com/kalisio/helm/chirpstack
+The gateway bridge exposes a UDP service that is not managed by the ingress. Its exposure depends on the cloud provider and is set with `gateway_bridge`.
+
+## Configuration
+
+Values of type `object` with the `secret` and `key` fields are [secret references](../kargo/README.md#secret-references).
+
+| Value | Type | Default | Description |
+| --- | --- | --- | --- |
+| `keycloak.auth.client_id` | string | `chirpstack` | Keycloak client id |
+| `keycloak.auth.client_secret` | string | `""` | Keycloak client secret |
+| `keycloak.registration_callback_url` | string | `""` | URL called when a user is registered |
+| `keycloak.registration_enabled` | boolean | `true` | Creates the user in ChirpStack on the first login |
+| `keycloak.enabled` | boolean | `false` | Enables the authentication through Keycloak |
+| `keycloak.oidcIssuerUrl` | string | `""` | URL of the OpenID Connect issuer |
+| `keycloak.logout_url_path` | string | `/protocol/openid-connect/logout` | Logout path, appended to the issuer URL |
+| `keycloak.redirect_url_path` | string | `/auth/oidc/callback` | Redirect path, appended to the public URL |
+| `global.certIssuer` | string | `""` | cert-manager cluster issuer set on the ingress |
+| `global.subdomain` | string | `""` | Subdomain used to compute the ingress host |
+| `global.secret` | string | `""` | Name of the Secret holding the sensitive variables. Defaults to the release name |
+| `chirpstack.rest_api_enabled` | boolean | `true` | Deploys the REST API |
+| `chirpstack.fetch_lorawan_device` | boolean | `false` | Imports the [LoRaWAN devices repository](https://github.com/brocaar/lorawan-devices) before the server starts |
+| `chirpstack.networkserver_node_port` | boolean | `false` | Node port of the network server. When `false`, the service type is `ClusterIP` |
+| `chirpstack.postgres.pg_host` | string | `postgres` | PostgreSQL host (`PG_HOST`) |
+| `chirpstack.postgres.pg_user` | string | `chirpstack` | PostgreSQL user (`PG_USER`) |
+| `chirpstack.postgres.pg_database` | string | `chirpstack` | PostgreSQL database (`PG_DATABASE`) |
+| `chirpstack.postgres.pg_password` | object | `{"key": "chirpstack"}` | PostgreSQL password. Read from the key `chirpstack` by default (`PG_PASSWORD`) |
+| `chirpstack.postgres.pg_port` | integer | `5432` | PostgreSQL port (`PG_PORT`) |
+| `chirpstack.redis.auth.redis_host` | string | `""` | Redis host |
+| `chirpstack.ingress.enabled` | boolean | `true` | Creates the ingress of the network server |
+| `chirpstack.ingress.className` | string | `nginx` | Ingress class |
+| `gateway_bridge.service_type` | string | `ClusterIP` | Service type of the gateway bridge |
+| `gateway_bridge.bridge_station_node_port` | string | `null` | Node port of the gateway bridge |
+| `mosquitto.service_type` | string | `ClusterIP` | Service type of Mosquitto |
+| `mosquitto.node_port` | string | `null` | Node port of Mosquitto |
+| `resources.mosquitto.requests.cpu` | string | `100m` | CPU request of Mosquitto |
+| `resources.mosquitto.requests.memory` | string | `128Mi` | Memory request of Mosquitto |
+| `resources.mosquitto.limits.cpu` | string | `150m` | CPU limit of Mosquitto |
+| `resources.mosquitto.limits.memory` | string | `192Mi` | Memory limit of Mosquitto |
+| `resources.rest_api.requests.cpu` | string | `100m` | CPU request of the REST API |
+| `resources.rest_api.requests.memory` | string | `128Mi` | Memory request of the REST API |
+| `resources.rest_api.limits.cpu` | string | `150m` | CPU limit of the REST API |
+| `resources.rest_api.limits.memory` | string | `192Mi` | Memory limit of the REST API |
+| `resources.gateway_bridge.requests.cpu` | string | `100m` | CPU request of the gateway bridge |
+| `resources.gateway_bridge.requests.memory` | string | `128Mi` | Memory request of the gateway bridge |
+| `resources.gateway_bridge.limits.cpu` | string | `150m` | CPU limit of the gateway bridge |
+| `resources.gateway_bridge.limits.memory` | string | `192Mi` | Memory limit of the gateway bridge |
+| `resources.networkserver.requests.cpu` | string | `100m` | CPU request of the network server |
+| `resources.networkserver.requests.memory` | string | `128Mi` | Memory request of the network server |
+| `resources.networkserver.limits.cpu` | string | `300m` | CPU limit of the network server |
+| `resources.networkserver.limits.memory` | string | `398Mi` | Memory limit of the network server |
+| `chirpstack.redis.auth.redis_password` | string | - | Redis password. No authentication is used when it is not set |
+
+## Examples
+
+Connect ChirpStack to PostgreSQL and Redis:
+
+```yaml
+global:
+  subdomain: example.com
+  secret: my-secret
+chirpstack:
+  postgres:
+    pg_host: postgresql
+    pg_password:
+      key: chirpstack-db-password
+  redis:
+    auth:
+      redis_host: redis
 ```
 
-## development
+## Upgrade
 
-To build a local archive of the chart:
-```console
-helm package charts/chirpstack
+```bash
+helm upgrade my-release oci://harbor.portal.kalisio.com/kalisio/helm/chirpstack -f values.yaml
 ```
 
-## limitations and warnings
+## Uninstallation
 
-  * it is currently mandatory to install the micro service to write in MongoDB. This micro-service may be moved to its own chart
-  * the gateway bridge of chirpstack is exposing UDP service. It's not managed by the ingress, because configuration
-  depends on your cloud provider.
-
-## context
-
-This chart has been written to display LoraWAN data in [Kano](https://github.com/kalisio/kano), a data explorer in 2D/3D.
-Data management is done with [Chirpstack](https://www.chirpstack.io/), a popular LoraWAN network server.
-
-![Chirpstack](/pictures/chirpstack-temperature.png)
-
-This is part of R&D of [Kalisio](https://kalisio.com).
+```bash
+helm uninstall my-release
+```

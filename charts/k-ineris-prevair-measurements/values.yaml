@@ -1,0 +1,57 @@
+# k-ineris-prevair-measurements default values
+
+global:
+  # secret where to share sensitive environment variables
+  secret: ""
+
+# commonAnnotations are annotations to be added to all resources (sub-charts are not considered). Evaluated as a template
+commonAnnotations: {}
+
+# commonLabels are labels to be added to all resources (sub-charts are not considered). Evaluated as a template
+commonLabels: {}
+
+image:
+  repository: kalisio/k-ineris
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# forceRestart forces the pod to be restarted when upgrading the chart
+forceRestart: false
+
+# cron specifies the job schedule (every hour, after k-ineris-geodair-measurements)
+cron: "45 * * * *"
+
+env:
+  # dbUrl specifies the mongodb connection string
+  dbUrl:
+    secret: ""
+    key: ""
+  # statistic specifies the statistic to process: hourly-mean, daily-mean, daily-max, rolling-mean-8h or daily-max-8h
+  statistic: "hourly-mean"
+  # pollutants specifies the comma-separated list of GEOD'AIR pollutant codes (default pollutants if empty)
+  pollutants: ""
+  # lookbackPeriod specifies the period to process as an ISO 8601 duration (PT6H for hourly statistics, P2D for daily ones if empty)
+  lookbackPeriod: ""
+  # pathData specifies the directory where to write the files before publishing them
+  pathData: "/tmp/data"
+  # s3Endpoint, s3Region and s3Bucket specify the object storage where to publish the files
+  s3Endpoint: ""
+  s3Region: ""
+  s3Bucket: ""
+  # s3BucketPath specifies an optional path prefix in the bucket
+  s3BucketPath: ""
+  # s3Acl specifies the ACL of the published files: private or public-read
+  s3Acl: "private"
+  # s3AccessKeyId specifies the object storage access key
+  s3AccessKeyId:
+    secret: ""
+    key: ""
+  # s3SecretAccessKey specifies the object storage secret key
+  s3SecretAccessKey:
+    secret: ""
+    key: ""
+  # debug specifies the list of namespaces to enable debug output
+  debug: ""
+
+# resources are resource requests and limits to be applied
+resources: {}

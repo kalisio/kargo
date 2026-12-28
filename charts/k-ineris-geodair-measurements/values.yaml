@@ -1,0 +1,49 @@
+# k-ineris-geodair-measurements default values
+
+global:
+  # secret where to share sensitive environment variables
+  secret: ""
+
+# commonAnnotations are annotations to be added to all resources (sub-charts are not considered). Evaluated as a template
+commonAnnotations: {}
+
+# commonLabels are labels to be added to all resources (sub-charts are not considered). Evaluated as a template
+commonLabels: {}
+
+image:
+  repository: kalisio/k-ineris
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# forceRestart forces the pod to be restarted when upgrading the chart
+forceRestart: false
+
+# cron specifies the job schedule (every hour)
+cron: "20 * * * *"
+
+env:
+  # apiKey specifies the key to access the GEOD'AIR API
+  apiKey:
+    secret: ""
+    key: ""
+  # dbUrl specifies the mongodb connection string
+  dbUrl:
+    secret: ""
+    key: ""
+  # statistic specifies the statistic to process: hourly-mean, daily-mean, daily-max, rolling-mean-8h or daily-max-8h
+  statistic: "hourly-mean"
+  # pollutants specifies the comma-separated list of GEOD'AIR pollutant codes (default pollutants if empty)
+  pollutants: ""
+  # lookbackPeriod specifies the period to process as an ISO 8601 duration (PT6H for hourly statistics, P2D for daily ones if empty)
+  lookbackPeriod: ""
+  # family specifies the GEOD'AIR pollutant family to download
+  family: "2000"
+  # ttl specifies the measurements time to live (7 days expressed in seconds)
+  ttl: "604800"
+  # timeout specifies the maximum duration of the job (1 hour expressed in milliseconds)
+  timeout: "3600000"
+  # debug specifies the list of namespaces to enable debug output
+  debug: ""
+
+# resources are resource requests and limits to be applied
+resources: {}

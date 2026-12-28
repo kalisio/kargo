@@ -295,7 +295,7 @@ The `NO_PROXY` must at least contain the value `localhost` to let the Krawler jo
 
 ## Using Mongors
 
-**Kargo** provides a [Mongors](../reference/environment.md#mongors) service that can help you setting up a [MongoDB Replica Set](https://docs.mongodb.com/manual/replication/). It creates 3 **MongoDB** instances, `mongodb0`, `mongodb1` and `mongodb2`, configured to be used as a **Replica Set** named `mongors`.
+**Kargo** provides a [Mongors](https://github.com/kalisio/kargo/blob/v0.18.0/docs/reference/environment.md#mongors) service that can help you setting up a [MongoDB Replica Set](https://docs.mongodb.com/manual/replication/). It creates 3 **MongoDB** instances, `mongodb0`, `mongodb1` and `mongodb2`, configured to be used as a **Replica Set** named `mongors`.
 
 ### Setting up the Replica Set
 
@@ -373,7 +373,7 @@ For each service, you need to declare a variable in the `.env` file which tell t
 ```
 
 ::: warning
-Before deploying, do not forget to make the **merged configuration** using the [configure](../reference/cli.md#configure) command.
+Before deploying, do not forget to make the **merged configuration** using the `configure` command.
 :::
 
 ## Using placement constraints

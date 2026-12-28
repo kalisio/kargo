@@ -1,0 +1,20 @@
+apiVersion: v2
+name: k-ineris-prevair-measurements
+description: A Krawler job designed to publish the GEOD'AIR measurements as GeoJSON files for PREV'AIR
+version: 1.0.0
+appVersion: prevair-measurements-dev
+home: https://github.com/kalisio/krawler-ekosystem
+annotations:
+  category: KrawlerJob
+keywords:
+  - prevair
+  - air quality
+  - krawler
+dependencies:
+  - name: kargo
+    version: x.x.x
+    repository: file://../kargo
+maintainers:
+  - name: Kalisio
+    email: contact@kalisio.com
+    url: https://kalisio.com

@@ -28,7 +28,7 @@ The **user configuration** may store some sensitive data (passwords, api access 
 :::
 
 ::: warning
-The **merged configuration** must be generated before building or deploying the services. See the subcommand [configure](../reference/cli.md#configure).
+The **merged configuration** must be generated before building or deploying the services. Use the `configure` subcommand.
 :::
 
 ## Environment
@@ -42,7 +42,7 @@ It allows to define:
 ## Stack
 
 A **stack** of interrelated services that can be orchestrated and scaled together.
-**Kargo** provides some [commands](../reference/cli.md) to deploy and remove the stacks independently.
+**Kargo** provides some commands to deploy and remove the stacks independently.
 
 ## Service
 
