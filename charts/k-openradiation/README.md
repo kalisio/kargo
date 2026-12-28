@@ -1,6 +1,6 @@
 # k-openradiation
 
-Deploys [k-openradiation](https://github.com/kalisio/k-openradiation), a [Krawler](https://kalisio.github.io/krawler/) job that downloads data from the [OpenRadiation](https://www.openradiation.org/) project.
+Deploys [krawler-openradiation](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-openradiation), a [Krawler](https://kalisio.github.io/krawler/) job that downloads data from the [OpenRadiation](https://www.openradiation.org/) project.
 
 ## Prerequisites
 

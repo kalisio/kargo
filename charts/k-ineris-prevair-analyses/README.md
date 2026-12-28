@@ -1,6 +1,6 @@
 # k-ineris-prevair-analyses
 
-Deploys [the PREV'AIR analyses job](https://github.com/kalisio/krawler-ekosystem), a [Krawler](https://kalisio.github.io/krawler/) job that publishes the [PREV'AIR](https://www.prevair.org/) air quality analyses as COG files on an object storage.
+Deploys [krawler-ineris](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-ineris), a [Krawler](https://kalisio.github.io/krawler/) job that publishes the [PREV'AIR](https://www.prevair.org/) air quality analyses as COG files on an object storage.
 
 ## Prerequisites
 

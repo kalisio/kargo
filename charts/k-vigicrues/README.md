@@ -1,6 +1,6 @@
 # k-vigicrues
 
-Deploys [k-vigicrues](https://github.com/kalisio/k-vigicrues), a [Krawler](https://kalisio.github.io/krawler/) job that downloads data from [Vigicrues](https://www.vigicrues.gouv.fr/), the French flood warning system.
+Deploys [krawler-vigicrues](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-vigicrues), a [Krawler](https://kalisio.github.io/krawler/) job that downloads data from [Vigicrues](https://www.vigicrues.gouv.fr/), the French flood warning system.
 
 ## Prerequisites
 

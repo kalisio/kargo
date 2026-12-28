@@ -1,6 +1,6 @@
 # k-ineris-prevair-measurements
 
-Deploys [the PREV'AIR measurements job](https://github.com/kalisio/krawler-ekosystem), a [Krawler](https://kalisio.github.io/krawler/) job that publishes the GEOD'AIR measurements as GeoJSON files for [PREV'AIR](https://www.prevair.org/) on an object storage. Its default schedule follows the [k-ineris-geodair-measurements](../k-ineris-geodair-measurements/README.md) job.
+Deploys [krawler-ineris](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-ineris), a [Krawler](https://kalisio.github.io/krawler/) job that publishes the GEOD'AIR measurements as GeoJSON files for [PREV'AIR](https://www.prevair.org/) on an object storage. Its default schedule follows the [k-ineris-geodair-measurements](../k-ineris-geodair-measurements/README.md) job.
 
 ## Prerequisites
 

@@ -1,6 +1,6 @@
 # k-openaq-locations
 
-Deploys [k-openaq](https://github.com/kalisio/k-openaq), a [Krawler](https://kalisio.github.io/krawler/) job that downloads air quality locations from [OpenAQ](https://openaq.org/).
+Deploys [krawler-openaq](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-openaq), a [Krawler](https://kalisio.github.io/krawler/) job that downloads air quality locations from [OpenAQ](https://openaq.org/).
 
 ## Prerequisites
 

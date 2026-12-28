@@ -1,6 +1,6 @@
 # k-centipede
 
-Deploys [k-centipede](https://github.com/kalisio/k-centipede), a [Krawler](https://kalisio.github.io/krawler/) job that collects the status of the antennas of the Centipede RTK network.
+Deploys [krawler-centipede](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-centipede), a [Krawler](https://kalisio.github.io/krawler/) job that collects the status of the antennas of the Centipede RTK network.
 
 ## Prerequisites
 

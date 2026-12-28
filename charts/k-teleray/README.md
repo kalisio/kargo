@@ -1,6 +1,6 @@
 # k-teleray
 
-Deploys [k-teleray](https://github.com/kalisio/k-teleray), a [Krawler](https://kalisio.github.io/krawler/) job that downloads data from Teleray, the French gamma dose rate alert network.
+Deploys [krawler-teleray](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-teleray), a [Krawler](https://kalisio.github.io/krawler/) job that downloads data from Teleray, the French gamma dose rate alert network.
 
 ## Prerequisites
 

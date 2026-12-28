@@ -1,6 +1,6 @@
 # k-meteofrance-paquetobs-observations-1h
 
-Deploys [k-meteofrance](https://github.com/kalisio/k-meteofrance), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the hourly observations of the observation package from the [Météo-France](https://portail-api.meteofrance.fr/) public API.
+Deploys [krawler-meteofrance](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-meteofrance), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the hourly observations of the observation package from the [Météo-France](https://portail-api.meteofrance.fr/) public API.
 
 ## Prerequisites
 

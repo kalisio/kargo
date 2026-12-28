@@ -1,6 +1,6 @@
 # k-hubeau-hydro-observations
 
-Deploys [k-hubeau](https://github.com/kalisio/k-hubeau), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the hydrometric observations from the [Hub'Eau](https://hubeau.eaufrance.fr/) French open data portal.
+Deploys [krawler-hubeau](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-hubeau), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the hydrometric observations from the [Hub'Eau](https://hubeau.eaufrance.fr/) French open data portal.
 
 ## Prerequisites
 

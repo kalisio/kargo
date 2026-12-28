@@ -1,6 +1,6 @@
 # k-metar
 
-Deploys [k-metar-taf](https://github.com/kalisio/k-metar-taf), a [Krawler](https://kalisio.github.io/krawler/) job that downloads METAR data from the [Aviation Weather Center](https://aviationweather.gov/).
+Deploys [krawler-awc](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-awc), a [Krawler](https://kalisio.github.io/krawler/) job that downloads METAR data from the [Aviation Weather Center](https://aviationweather.gov/).
 
 ## Prerequisites
 

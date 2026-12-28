@@ -1,6 +1,6 @@
 # k-rte-units
 
-Deploys [k-rte](https://github.com/kalisio/k-rte), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the production units of the French electrical network operated by [RTE](https://data.rte-france.com/).
+Deploys [krawler-rte](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-rte), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the production units of the French electrical network operated by [RTE](https://data.rte-france.com/).
 
 ## Prerequisites
 

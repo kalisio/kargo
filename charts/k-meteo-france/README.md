@@ -1,6 +1,6 @@
 # k-meteo-france
 
-Deploys [k-meteo-france-loader](https://github.com/kalisio/k-meteo-france-loader), a [Krawler](https://kalisio.github.io/krawler/) job that downloads raw forecast data of the [Météo-France](https://portail-api.meteofrance.fr/) ARPEGE and AROME models. The chart does not declare any `env` value: use the [common values](../kargo/README.md#common-values) `env` and `rawEnv` to configure the job.
+Deploys [krawler-meteofrance](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-meteofrance), a [Krawler](https://kalisio.github.io/krawler/) job that downloads raw forecast data of the [Météo-France](https://portail-api.meteofrance.fr/) ARPEGE and AROME models. The chart does not declare any `env` value: use the [common values](../kargo/README.md#common-values) `env` and `rawEnv` to configure the job.
 
 ## Installation
 

@@ -1,6 +1,6 @@
 # k-awc-stations
 
-Deploys [k-awc](https://github.com/kalisio/k-awc), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the stations of the [Aviation Weather Center](https://aviationweather.gov/).
+Deploys [krawler-awc](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-awc), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the stations of the [Aviation Weather Center](https://aviationweather.gov/).
 
 ## Prerequisites
 

@@ -1,6 +1,6 @@
 # k-weatherlink-observations
 
-Deploys [k-weatherlink](https://github.com/kalisio/k-weatherlink), a [Krawler](https://kalisio.github.io/krawler/) job that downloads environmental observations from the [WeatherLink](https://www.weatherlink.com/) service.
+Deploys [krawler-weatherlink](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-weatherlink), a [Krawler](https://kalisio.github.io/krawler/) job that downloads environmental observations from the [WeatherLink](https://www.weatherlink.com/) service.
 
 ## Prerequisites
 

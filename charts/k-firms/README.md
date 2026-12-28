@@ -1,6 +1,6 @@
 # k-firms
 
-Deploys [k-firms](https://github.com/kalisio/k-firms), a [Krawler](https://kalisio.github.io/krawler/) job that downloads data from the [Fire Information for Resource Management System](https://firms.modaps.eosdis.nasa.gov/) (FIRMS).
+Deploys [krawler-firms](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-firms), a [Krawler](https://kalisio.github.io/krawler/) job that downloads data from the [Fire Information for Resource Management System](https://firms.modaps.eosdis.nasa.gov/) (FIRMS).
 
 ## Prerequisites
 

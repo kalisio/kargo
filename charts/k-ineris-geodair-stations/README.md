@@ -1,6 +1,6 @@
 # k-ineris-geodair-stations
 
-Deploys [the GEOD'AIR stations job](https://github.com/kalisio/krawler-ekosystem), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the air quality stations from the [GEOD'AIR](https://www.geodair.fr/) API.
+Deploys [krawler-ineris](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-ineris), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the air quality stations from the [GEOD'AIR](https://www.geodair.fr/) API.
 
 ## Prerequisites
 

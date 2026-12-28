@@ -1,6 +1,6 @@
 # k-icos-observations
 
-Deploys [k-icos](https://github.com/kalisio/k-icos), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the atmospheric observations from the [ICOS Carbon Portal](https://www.icos-cp.eu/).
+Deploys [krawler-icos](https://github.com/kalisio/krawler-ekosystem/tree/master/packages/krawler-icos), a [Krawler](https://kalisio.github.io/krawler/) job that downloads the atmospheric observations from the [ICOS Carbon Portal](https://www.icos-cp.eu/).
 
 ## Prerequisites
 
