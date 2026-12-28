@@ -6,8 +6,9 @@ type: application
 annotations:
   category: application
 keywords:
-  - documentation
-  - oauth2
+  - docs
+  - vitepress
+  - oauth2-proxy
   - kalisio
 dependencies:
   - name: kargo

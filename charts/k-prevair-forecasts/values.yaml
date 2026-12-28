@@ -1,0 +1,51 @@
+# k-prevair-forecasts default values
+
+global:
+  # secret where to share sensitive environment variables
+  secret: ""
+
+# commonAnnotations are annotations to be added to all resources (sub-charts are not considered). Evaluated as a template
+commonAnnotations: {}
+
+# commonLabels are labels to be added to all resources (sub-charts are not considered). Evaluated as a template
+commonLabels: {}
+
+image:
+  repository: kalisio/k-ineris
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# forceRestart forces the pod to be restarted when upgrading the chart
+forceRestart: false
+
+# cron specifies the job schedule (every day)
+cron: "0 9 * * *"
+
+env:
+  # statistics specifies the comma-separated list of statistics to process
+  statistics: "daily-mean,daily-max"
+  # productionDate specifies the production to process, as YYYY-MM-DD (latest one if empty)
+  productionDate: ""
+  # pathData specifies the directory where to write the files before publishing them
+  pathData: "/tmp/data"
+  # s3Endpoint, s3Region and s3Bucket specify the object storage where to publish the files
+  s3Endpoint: ""
+  s3Region: ""
+  s3Bucket: ""
+  # s3BucketPath specifies an optional path prefix in the bucket
+  s3BucketPath: ""
+  # s3Acl specifies the ACL of the published files: private or public-read
+  s3Acl: "private"
+  # s3AccessKeyId specifies the object storage access key
+  s3AccessKeyId:
+    secret: ""
+    key: ""
+  # s3SecretAccessKey specifies the object storage secret key
+  s3SecretAccessKey:
+    secret: ""
+    key: ""
+  # debug specifies the list of namespaces to enable debug output
+  debug: ""
+
+# resources are resource requests and limits to be applied
+resources: {}

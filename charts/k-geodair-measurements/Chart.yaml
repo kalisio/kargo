@@ -1,0 +1,20 @@
+apiVersion: v2
+name: k-geodair-measurements
+description: A Krawler job designed to scrape the air quality measurements from the GEOD'AIR API
+version: 1.0.0
+appVersion: geodair-measurements-dev
+home: https://github.com/kalisio/krawler-ekosystem
+annotations:
+  category: KrawlerJob
+keywords:
+  - geodair
+  - air quality
+  - krawler
+dependencies:
+  - name: kargo
+    version: x.x.x
+    repository: file://../kargo
+maintainers:
+  - name: Kalisio
+    email: contact@kalisio.com
+    url: https://kalisio.com
