@@ -1,7 +1,7 @@
 # CI/CD Pipeline Documentation for kargo
 
 > Detailed documentation of the automated Helm chart release pipeline.  
-> For a quick overview, see the [README](../../README.md).
+> For a quick overview, see the [README](https://github.com/kalisio/kargo/blob/master/README.md).
 
 ---
 

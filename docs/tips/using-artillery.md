@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Using Artillery
 
 **Kargo** provides an [Artillery](https://github.com/artilleryio/artillery) docker image that can be used to perform load testing of your platform.

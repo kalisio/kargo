@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Running express-gateway locally
 
 It is sometimes required to play with the API gateway on your local development environment for debug purpose. As Kargo relies on a specific image built with plugins, etc. you can use it but it might not be so convenient. Otherwise you can clone [express-gateway](https://github.com/ExpressGateway/express-gateway) and do the following to run it locally with e.g. the S3 plugin:
@@ -40,4 +36,4 @@ pipelines:
 
 Configure the required environment variables (`S3_ACCESS_KEY`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT`) then launch the gateway: `npm run start:dev`.
 
-Now you should be able to access objects using the following URL: http://localhost:9876/s3/bucket/key.
+Now you should be able to access objects using the following URL: `http://localhost:9876/s3/bucket/key`.

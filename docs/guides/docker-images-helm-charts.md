@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Containers, charts and kubernetes best practices
 
 We run docker images through kubernetes, which mean we have some helm chart.

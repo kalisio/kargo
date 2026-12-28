@@ -15,7 +15,8 @@ yarn-error.log*
 node_modules
 
 # Docs
-docs/.vuepress/dist
+docs/.vitepress/dist
+docs/.vitepress/cache
 
 # Kargo
 .kargo
@@ -23,6 +24,6 @@ docs/.vuepress/dist
 workspaces
 archives
 
-# Archvied charts
+# Archived charts
 *.tgz
 *.lock

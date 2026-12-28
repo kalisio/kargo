@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Environment
 
 ## Kargo environment variables
@@ -40,8 +36,8 @@ For each stack, there must be such an entry:
 | --- | --- | --- |
 | `ADMINER_IMAGE` | The image to be used. | `adminer` |
 | `ADMINER_TAG` | The version to be used. | `4.7.7-standalone` |
-| `ADMINER_PLUGINS` | The plugins to be loaded. The list is available [here](). | `` |
-| `ADMINER_DESIGN` | The theme to be used. The list is available [here](). | `lucas-sandery` |
+| `ADMINER_PLUGINS` | The plugins to be loaded. The list is available [here](https://github.com/vrana/adminer/tree/master/plugins). | `` |
+| `ADMINER_DESIGN` | The theme to be used. The list is available [here](https://github.com/vrana/adminer/tree/master/designs). | `lucas-sandery` |
 | `ADMINER_DEFAULT_SERVER` | The default server to use. | `` |
 
 ### Centipede

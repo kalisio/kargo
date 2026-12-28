@@ -1,12 +1,22 @@
 {
   "name": "docs",
+  "description": "Kargo documentation",
+  "packageManager": "pnpm@10.34.5",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
   "scripts": {
-    "dev": "vuepress dev .",
-    "build": "vuepress build ."
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
   },
   "devDependencies": {
-    "vuepress": "^1.7.1",
-    "vuepress-theme-kalisio": "https://github.com/kalisio/vuepress-theme-kalisio#v0.1.0"
+    "@kalisio/vitepress-theme": "2.2.1",
+    "quasar": "2.18.7",
+    "vitepress": "1.6.3",
+    "vue": "3.5.30"
   },
-  "dependencies": {}
+  "engines": {
+    "node": ">=22"
+  }
 }

@@ -7,6 +7,8 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "docs:dev": "pnpm --dir docs dev",
+    "docs:build": "pnpm --dir docs build",
     "release:major": "npm version --force major",
     "release:minor": "npm version --force minor",
     "release:patch": "npm version --force patch",

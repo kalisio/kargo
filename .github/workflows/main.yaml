@@ -22,15 +22,20 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: docs/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version: 16
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: docs/pnpm-lock.yaml
       - name: Build docs
         run: bash scripts/build_docs.sh
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./docs/.vuepress/dist
+          path: ./docs/.vitepress/dist
 
   deploy_docs:
     name: Deploy docs

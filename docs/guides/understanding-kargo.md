@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Understanding Kargo
 
 ::: warning 
@@ -32,7 +28,7 @@ The **user configuration** may store some sensitive data (passwords, api access 
 :::
 
 ::: warning
-The **merged configuration** must be generated before building or deploying the services. See the subcommand [configure](../cli.md#configure).
+The **merged configuration** must be generated before building or deploying the services. See the subcommand [configure](../reference/cli.md#configure).
 :::
 
 ## Environment

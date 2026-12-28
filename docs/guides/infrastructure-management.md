@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Infrastructure management
 
 In this guide, basic knowledge of [Helm](https://helm.sh) releases and [Kubernetes](https://kubernetes.io/docs/home/) concepts are assumed.
@@ -186,7 +182,7 @@ Before calling helmfile with the proper set of options, the **kaptain** script r
 
 Hooks are defined as `pre-$ACTION` and `post-$ACTION` where `$ACTION` is one of the **kaptain**'s command (*install*, *config*, ...). There's an additional hook, named `make-config` which is called prior to *install*, *provision*, *config* and *diff* commands. This hook is commonly used to setup local charts, such as `provision-configs`. It is used for example to copy config files that must be turned into configmaps into the `provision-configs` hierarchy. It is required because Helm won't allow files from outside the chart to be read during the template evaluation.
 
-This `make-config` hook is what makes possible to put the content of the `rclone.conf` file in the [rclone config secret](./#rclone-config-secret.yaml) sample. The template uses `(.Files.Get ".kaptain/rclone.conf")` to read the file's content, but Helm will only agree to read files included in the chart it is currently processing (here, the `provision-config`chart).
+This `make-config` hook is what makes possible to put the content of the `rclone.conf` file in the [rclone config secret](#rclone-config-secret-yaml) sample. The template uses `(.Files.Get ".kaptain/rclone.conf")` to read the file's content, but Helm will only agree to read files included in the chart it is currently processing (here, the `provision-config`chart).
 
 Here's an example of `hooks.sh`:
 

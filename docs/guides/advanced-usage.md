@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Advanced usage
 
 ## Routing the traffic
@@ -286,7 +282,7 @@ To use a proxy, you can set the environment variables `HTTP_PROXY`, `HTTPS_PROXY
 
 Depending on the traffic type, set the required variables in your `.env` file:
 
-```env
+```dotenv
 HTTP_PROXY="http://USER:PASSWORD@PROXY_SERVER:PORT"
 HTTPS_PROXY="https://USER:PASSWORD@PROXY_SERVER:PORT"
 FTP_PROXY="http://USER:PASSWORD@PROXY_SERVER:PORT"

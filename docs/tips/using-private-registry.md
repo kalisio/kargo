@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Using a private registry
 
 You must first login to the registry using the following [`docker login`](https://docs.docker.com/engine/reference/commandline/login/) command.

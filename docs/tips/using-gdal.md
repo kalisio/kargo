@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Using GDAL
 
 **Kargo** provides a [GDAL](https://www.gdal.org/index.html) docker image shipped with a set of additional tools:

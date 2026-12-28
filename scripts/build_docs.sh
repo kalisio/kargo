@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cd docs && yarn install && yarn build
+cd docs && pnpm install --frozen-lockfile && pnpm build
 RESULT_CODE=$?
 if [ $RESULT_CODE -ne 0 ]; then
   echo "Doc generation failed [error: $RESULT_CODE]"

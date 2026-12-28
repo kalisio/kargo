@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Roadmap
 
 The roadmap is available on [Github](https://github.com/kalisio/kargo/projects/1).

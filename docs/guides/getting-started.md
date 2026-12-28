@@ -1,7 +1,3 @@
----
-sidebarDepth: 3
----
-
 # Getting Started
 
 Using **kargo** is quite easy and basically the approach to setup your Geospatial platform is the following:
@@ -99,7 +95,7 @@ We can provide datasets from different sources such as public catalogs and those
 
 2. Create the **Environment** file by making a copy of the `.env.sample` file into your configuration. Rename it as `.env`
 
-3. Edit the `.env` file and configure the services you want to deploy. See the section [Environment](./reference/environment) to have the complete reference of the services settings.
+3. Edit the `.env` file and configure the services you want to deploy. See the section [Environment](../reference/environment) to have the complete reference of the services settings.
 
 4. Define node constraints. For each node, define a variable `<NODE_NAME>_LABELS` listing the labels to be assigned to the node
 
@@ -117,7 +113,7 @@ $docker node ls -q | xargs docker node inspect -f '{{ .ID }} [{{ .Description.Ho
 :::
 
 ::: tip
-The labels you define on nodes can be used as placement constraints for the services you'll deploy, see [here](../reference/environment#placement-constraints)
+The labels you define on nodes can be used as placement constraints for the services you'll deploy, see [here](./advanced-usage.md#using-placement-constraints)
 :::
 
 5. Define the stacks you want to deploy:
