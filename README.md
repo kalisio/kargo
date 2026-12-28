@@ -7,7 +7,8 @@ MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.or
 
 _A K8S based solution to build and operate Geospatial Platforms_
 
-> [!CAUTION] The [Dowker swarm](https://docs.docker.com/engine/swarm/) version is no more supported.
+> [!CAUTION]
+> The [Dowker swarm](https://docs.docker.com/engine/swarm/) version is no more supported.
 > The latest available version supporting **Docker Swarm** is the
 [v0.18.0](https://github.com/kalisio/kargo/releases/tag/v0.18.0).
 
