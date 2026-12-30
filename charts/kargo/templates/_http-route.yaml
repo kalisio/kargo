@@ -1,0 +1,102 @@
+{{/*
+@param .args      The parameters to create an HTTPRoute ressource. The template expects the following:
+  - name            The name for the HTTPRoute ressource.
+  - namespace       The namespace where to create the HTTPRoute ressource.
+  - hostname        The associated hostname
+  - port            The associated port (default 443)
+  - annotations     Annotations to add to the HTTPRoute ressource
+  - parentGateway.namespace The namespace where to find the parent Gateway for the HTTPRoute (or the ListenerSet when createListener is true)
+  - parentGateway.name      The name of the parent Gateway
+  - service.name    The name of the service to route traffic to
+  - service.port    The service port
+  - listenerSet.create  True to create a ListenerSet
+  - listenerSet.certIssuer The certificate issuer
+  - listenerSet.annotations Annotations to add to the ListenerSet ressource
+@param .context   The root context (used to render annotations as templates)
+*/}}
+{{- define "kargo.render.https-route" -}}
+{{- $port := default 443 .args.port }}
+{{- if .args.listenerSet.create }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: {{ printf "%s-listener" .args.name }}
+  namespace: {{ .args.namespace }}
+  annotations:
+    {{- with .args.listenerSet.certIssuer }}
+    cert-manager.io/cluster-issuer: {{ . }}
+    {{- end }}
+    {{- with .args.listenerSet.annotations }}
+    {{- include "kargo.tplvalues.render" (dict "value" . "context" $.context) | nindent 4 }}
+    {{- end }}
+spec:
+  parentRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    {{- toYaml .args.parentGateway | nindent 4 }}
+  listeners:
+    - name: https
+      protocol: HTTPS
+      hostname: {{ .args.hostname }}
+      port: {{ $port }}
+      allowedRoutes:
+        namespaces:
+          from: Same
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: {{ printf "%s-tls" .args.hostname }}
+---
+{{- end }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .args.name }}
+  namespace: {{ .args.namespace }}
+  annotations:
+    {{- if .args.annotations }}
+    {{- include "kargo.tplvalues.render" (dict "value" .args.annotations "context" .context ) | nindent 4 }}
+    {{- end }}
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      {{ if .args.listenerSet.create -}}
+      kind: ListenerSet
+      name: {{ printf "%s-listener" .args.name }}
+      namespace: {{ .args.namespace }}
+      {{ else -}}
+      kind: Gateway
+      {{- toYaml .args.parentGateway | nindent 6 }}
+      {{ end -}}
+      sectionName: https
+  hostnames:
+    - {{ .args.hostname }}
+  rules:
+    - backendRefs:
+        - kind: Service
+          {{- toYaml .args.service | nindent 10 }}
+      {{- with .args.timeouts }}
+      timeouts:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+{{- end -}}
+
+
+{{- define "kargo.https-route" -}}
+{{- if .Values.gatewayApi.httpRoute.enabled }}
+{{- $name := include "kargo.names.fullname" . }}
+{{- $namespace := .Release.Namespace }}
+{{- $hostname := include "kargo.names.host" . }}
+{{- $parentGwNamespace := .Values.global.gatewayApi.sharedGateway.namespace }}
+{{- $parentGwName := .Values.global.gatewayApi.sharedGateway.name }}
+{{- $serviceName := include "kargo.names.fullname" . }}
+{{- $servicePort := .Values.service.port }}
+{{- $args := dict "name" $name "namespace" $namespace "hostname" $hostname "annotations" .Values.gatewayApi.httpRoute.annotations "parentGateway" (dict "namespace" $parentGwNamespace "name" $parentGwName) "service" (dict "name" $serviceName "port" $servicePort) "listenerSet" (dict "create" .Values.gatewayApi.listenerSet.enabled "certIssuer" .Values.global.certIssuer "annotations" .Values.gatewayApi.listenerSet.annotations) }}
+{{- include "kargo.render.https-route" (dict "args" $args) }}
+{{- end }}
+{{- end -}}

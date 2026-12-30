@@ -16,6 +16,14 @@ ingress:
   enabled: true
   className: nginx
 
+gatewayApi:
+  httpRoute:
+    enabled: false
+    annotations: {}
+  listenerSet:
+    enabled: false
+    annotations: {}
+
 # containerPort is the port used by the the container
 containerPort: 80
 
@@ -44,3 +52,8 @@ global:
   certIssuer: ""
   secret: ""
   imagePullSecrets: []
+  # name and namespace of the shared gateway
+  gatewayApi:
+    sharedGateway:
+      name: ""
+      namespace: ""

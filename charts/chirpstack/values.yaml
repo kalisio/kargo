@@ -36,7 +36,7 @@ chirpstack :
     enabled : true
     className : "nginx"
 
-gateway_bridge : 
+gateway_bridge :
   service_type : "ClusterIP"
   bridge_station_node_port : 
 
