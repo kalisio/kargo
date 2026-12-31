@@ -7,6 +7,11 @@ global:
   certIssuer: ""
   # secret where to share sentitive environment variables
   secret: ""
+  # name and namespace of the shared gateway
+  gatewayApi:
+    sharedGateway:
+      name: ""
+      namespace: ""
 
 # commonAnnotations are annotations to be added to all resources (sub-charts are not considered). Evaluated as a template
 commonAnnotations: {}
@@ -31,6 +36,14 @@ service:
 ingress:
   enabled: true
   className: nginx
+
+gatewayApi:
+  httpRoute:
+    enabled: false
+    annotations: {}
+  listenerSet:
+    enabled: false
+    annotations: {}
 
 envsubstConfig:
   enabled: false
