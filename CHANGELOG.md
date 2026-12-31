@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 ### Changed
+### Deprecated
+### Fixed
+### Removed
+### Security
+
+## kargo-1.0.20 [2026-12-31]
+
+### Added
+
+  - Added `kano.render.https-route` template to generate Gateway API ressources and other helpers
 
 ## kargo-1.0.19 [2026-10-30]
 
